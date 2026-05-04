@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon L'Coiff — coiffure — Grézillac</title>
+  <meta name="description" content="Découvrez Salon L'Coiff à Grézillac, votre salon de coiffure chaleureux et professionnel en Nouvelle-Aquitaine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #D48C6D;
+      --secondary: #F6E6D9;
+      --background: #FFF8F3;
+      --text: #2D1B12;
+      --cta: #B65C3A;
+      --radius: 12px;
+      --font-heading: 'Quicksand', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+      --section-padding: 96px 24px;
+      --section-padding-mobile: 48px 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+    img { max-width: 100%; display: block; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVIGATION ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,248,243,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,140,109,0.15);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--background);
+      border-bottom: 1px solid rgba(212,140,109,0.2);
+      z-index: 999;
+      padding: 16px 24px 24px;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(212,140,109,0.1);
+    }
+
+    @media (min-width: 768px) {
+      .hamburger { display: none; }
+      .nav-links { display: flex; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c9956e 0%, #8b5e3c 50%, #5a3520 100%);
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(212,140,109,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(182,92,58,0.2) 0%, transparent 40%);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px 20px;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero-content p {
+      font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, opacity 0.2s;
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+    }
+
+    .btn-primary:hover { background: #9e4e30; transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 13px 32px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.7);
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+    @media (min-width: 768px) {
+      .hero-buttons { flex-direction: row; justify-content: center; }
+      .btn-primary, .btn-secondary { width: auto; }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: var(--section-padding-mobile);
+    }
+
+    @media (min-width: 768px) {
+      section { padding: var(--section-padding); }
+    }
+
+    .section-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .section-headline::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-text h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+      opacity: 0.85;
+    }
+
+    .about-visual {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--cta) 100%);
+      border-radius: var(--radius);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-visual-inner {
+      text-align: center;
+      color: #fff;
+      padding: 32px;
+    }
+
+    .about-visual-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .about-visual-inner p {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .badge {
+      background: var(--background);
+      border: 1px solid rgba(212,140,109,0.3);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--background);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .service-card {
+      background: var(--secondary);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(212,140,109,0.15);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(212,140,109,0.2);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      opacity: 0.75;
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS ── */
+    #avis {
+      background: var(--secondary);
+    }
+
+    .reviews-meta {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--background);
+      border: 1px solid rgba(212,140,109,0.3);
+      border-radius: var(--radius);
+      padding: 12px 24px;
+      margin-bottom: 16px;
+    }
+
+    .stars { color: #F5A623; font-size: 1.2rem; letter-spacing: 2px; }
+
+    .rating-num {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .rating-count {
+      font-size: 0.85rem;
+      color: var(--text);
+      opacity: 0.6;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .review-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid rgba(212,140,109,0.15);
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '"';
+      font-family: Georgia, serif;
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.2;
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      line-height: 1;
+    }
+
+    .review-stars { color: #F5A623; font-size: 1rem; margin-bottom: 12px; }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* ── GALLERY ── */
+    #galerie {
+      background: var(--background);
+    }
+
+    .gallery-caption {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text);
+      opacity: 0.7;
+      margin-bottom: 40px;
+      margin-top: -32px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gallery-placeholder {
+      text-align: center;
+      color: rgba(255,255,255,0.85);
+      padding: 16px;
+    }
+
+    .gallery-placeholder span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .gallery-placeholder p {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .gallery-item:nth-child(2) { background: linear-gradient(135deg, #c9956e 0%, #8b5e3c 100%); }
+    .gallery-item:nth-child(3) { background: linear-gradient(135deg, #e8b89a 0%, #c9956e 100%); }
+    .gallery-item:nth-child(4) { background: linear-gradient(135deg, #8b5e3c 0%, #5a3520 100%); }
+    .gallery-item:nth-child(5) { background: linear-gradient(135deg, #d4a882 0%, #b06840 100%); }
+    .gallery-item:nth-child(6) { background: linear-gradient(135deg, #f0c9a8 0%, #d48c6d 100%); }
+
+    /* ── HOURS & LOCATION ── */
+    #horaires {
+      background: var(--secondary);
+    }
+
+    .hours-location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .hours-location-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hours-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1px solid rgba(212,140,109,0.15);
+    }
+
+    .hours-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr { border-bottom: 1px solid rgba(212,140,109,0.1); }
+    .hours-table tr:last-child { border-bottom: none; }
+
+    .hours-table td {
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .hours-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      text-transform: capitalize;
+      width: 50%;
+    }
+
+    .hours-table td:last-child {
+      color: var(--text);
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .closed { color: var(--cta) !important; opacity: 1 !important; font-weight: 600; }
+
+    .today-row td { color: var(--primary) !important; opacity: 1 !important; font-weight: 700 !important; }
+
+    .location-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(212,140,109,0.15);
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 240px;
+      border: none;
+    }
+
+    @media (min-width: 768px) {
+      .map-embed { height: 280px; }
+    }
+
+    .location-info {
+      padding: 20px 24px;
+    }
+
+    .location-info p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .location-info a {
+      color: var(--primary);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .location-info a:hover { color: var(--cta); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--background);
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-instruction {
+      font-size: 1rem;
+      color: var(--text);
+      opacity: 0.8;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid rgba(212,140,109,0.3);
+      border-radius: var(--radius);
+      background: var(--secondary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+
+    .btn-submit:hover { background: #9e4e30; transform: translateY(-2px); }
+
+    /* ── TRUST SIGNALS ── */
+    #trust {
+      background: var(--primary);
+      padding: 48px 24px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .trust-item {
+      text-align: center;
+      color: #fff;
+    }
+
+    .trust-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+    .trust-item p {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0.95;
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.85);
+      padding: 48px 24px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto 32px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.75;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-col p, .footer-col a {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      opacity: 0.75;
+      display: block;
+      color: rgba(255,255,255,0.85);
+      transition: opacity 0.2s;
+    }
+
+    .footer-col a:hover { opacity: 1; }
+
+    .footer-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      margin-top: 12px;
+    }
+
+    .footer-rating .stars { font-size: 1rem; }
+    .footer-rating span { font-size: 0.9rem; font-weight: 600; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* ── MODAL ── */
+    #purchase-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #purchase-modal.active { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+      animation: fadeInModal 0.2s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover { color: #444; }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-right: 24px;
+    }
+
+    .modal-body {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .modal-cta {
+      display: block;
+      width: 100%;
+      background: var(--cta);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .modal-cta:hover { background: #9e4e30; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; }
+
+    /* ── SCROLL TO TOP ── */
+    #scroll-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 500;
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #scroll-top.visible { opacity: 1; }
+    #scroll-top:hover { background: var(--cta); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <span class="nav-brand">Salon L'Coiff</span>
+    <ul class="nav-links">
+      <li><a href="#hero">Accueil</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="menu">
+    <a href="#hero" role="menuitem">Accueil</a>
+    <a href="#about" role="menuitem">À propos</a>
+    <a href="#services" role="menuitem">Services</a>
+    <a href="#avis" role="menuitem">Avis</a>
+    <a href="#galerie" role="menuitem">Galerie</a>
+    <a href="#horaires" role="menuitem">Horaires</a>
+    <a href="#contact" role="menuitem">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Accueil">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Votre salon de coiffure à Grézillac</h1>
+      <p>Chaleureux, professionnel et moderne, pour toutes vos envies capillaires.</p>
+      <div class="hero-buttons">
+        <a href="tel:+33608915250" class="btn-primary">Prendre rendez-vous</a>
+        <a href="#about" class="btn-secondary">En savoir plus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-label="À propos">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2>À propos de Salon L'Coiff</h2>
+        <p>Bienvenue chez Salon L'Coiff, votre salon de coiffure à Grézillac. Nous offrons un service professionnel et accueillant, avec un parking accessible en fauteuil roulant et des installations adaptées aux enfants. Nous recommandons de prendre rendez-vous pour vous assurer une expérience personnalisée. Profitez de nos services modernes et de nos conseils capillaires pour sublimer votre style.</p>
+        <div class="about-badges">
+          <span class="badge">♿ Accès PMR</span>
+          <span class="badge">👶 Adapté enfants</span>
+          <span class="badge">🅿️ Parking</span>
+          <span class="badge">📅 Sur rendez-vous</span>
+        </div>
+      </div>
+      <div class="about-visual fade-in">
+        <div class="about-visual-inner">
+          <span class="about-visual-icon">✂️</span>
+          <p>Expertise & passion capillaire depuis des années à Grézillac</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-label="Nos services">
+    <h2 class="section-headline">Nos Services</h2>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">💇</span>
+        <h3>Tendances coiffure</h3>
+        <p>Restez à la pointe des dernières tendances.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🌿</span>
+        <h3>Soins capillaires</h3>
+        <p>Des soins adaptés à vos besoins spécifiques.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🎨</span>
+        <h3>Coloration</h3>
+        <p>Des couleurs vibrantes et personnalisées.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">✨</span>
+        <h3>Coiffures événementielles</h3>
+        <p>Parfaites pour toutes vos occasions spéciales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SIGNALS -->
+  <section id="trust" aria-label="Nos engagements">
+    <div class="trust-grid">
+      <div class="trust-item fade-in">
+        <span class="trust-icon">⭐</span>
+        <p>4.9/5 sur Google</p>
+      </div>
+      <div class="trust-item fade-in">
+        <span class="trust-icon">💬</span>
+        <p>Écoute & conseils personnalisés</p>
+      </div>
+      <div class="trust-item fade-in">
+        <span class="trust-icon">🏆</span>
+        <p>Expertise professionnelle</p>
+      </div>
+      <div class="trust-item fade-in">
+        <span class="trust-icon">❤️</span>
+        <p>Ambiance chaleureuse</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="avis" aria-label="Avis clients">
+    <h2 class="section-headline">Avis Clients</h2>
+    <div class="reviews-meta">
+      <div class="rating-badge">
+        <span class="stars">★★★★★</span>
+        <span class="rating-num">4.9</span>
+        <span class="rating-count">— 8 avis Google</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Coiffeuse très à l'écoute, je suis toujours satisfaite en sortant du salon je recommande</p>
+        <span class="review-author">Chloe Bouton</span>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Un salon accueillant et professionnel. Je repars toujours avec une coiffure parfaite et le sourire !</p>
+        <span class="review-author">Cliente fidèle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galerie" aria-label="Galerie">
+    <h2 class="section-headline">Galerie</h2>
+    <p class="gallery-caption">Découvrez nos réalisations avant/après.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>✂️</span>
+          <p>Coupe tendance</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>🎨</span>
+          <p>Coloration</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>💆</span>
+          <p>Soin capillaire</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>✨</span>
+          <p>Coiffure événement</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>💇</span>
+          <p>Brushing</p>
+        </div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">
+          <span>🌟</span>
+          <p>Mise en forme</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS & LOCATION -->
+  <section id="horaires" aria-label="Horaires et adresse">
+    <h2 class="section-headline">Horaires et Adresse</h2>
+    <div class="hours-location-grid">
+      <div class="hours-card fade-in">
+        <h3>🕐 Horaires d'ouverture</h3>
+        <table class="hours-table" aria-label="Horaires">
+          <tbody id="hours-tbody">
+          </tbody>
+        </table>
+      </div>
+      <div class="location-card fade-in">
+        <iframe
+          class="map-embed"
+          src="https://maps.google.com/maps?q=44.8204686,-0.2200625&z=16&output=embed"
+          title="Carte Salon L'Coiff Grézillac"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="location-info">
+          <p>📍 103 Lolibey, 33420 Grézillac, France</p>
+          <p>📞 <a href="tel:+33608915250">+33 6 08 91 52 50</a></p>
+          <p>🗺️ <a href="https://maps.google.com/maps?q=44.8204686,-0.2200625" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-label="Contact">
+    <div class="contact-inner">
+      <h2 class="section-headline">Contactez-nous</h2>
+      <p class="contact-instruction">Pour toute demande, veuillez nous appeler ou prendre rendez-vous en ligne.</p>
+      <form class="contact-form" id="contact-form" action="#" novalidate>
+        <div class="form-group">
+          <label for="name">Nom complet</label>
+          <input type="text" id="name" name="name" placeholder="Votre nom" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Salon L'Coiff</h3>
+        <p>Votre salon de coiffure chaleureux et professionnel à Grézillac, en Nouvelle-Aquitaine.</p>
+        <div class="footer-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 / 5</span>
+          <span style="opacity:0.6;font-size:0.8rem;">(8 avis)</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <p>📍 103 Lolibey</p>
+        <p>33420 Grézillac, France</p>
+        <a href="tel:+33608915250">📞 +33 6 08 91 52 50</a>
+        <a href="https://maps.google.com/maps?q=44.8204686,-0.2200625" target="_blank" rel="noopener">🗺️ Voir sur Google Maps</a>
+      </div>
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <p>Lundi – Mardi – Jeudi – Vendredi : 08h00 – 18h00</p>
+        <p>Samedi : 08h00 – 12h00</p>
+        <p>Mercredi & Dimanche : Fermé</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Salon L'Coiff — Grézillac. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <!-- MODAL -->
+  <div id="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+      <h2 class="modal-title" id="modal-title">Formulaire de contact</h2>
+      <p class="modal-body">
+        Merci pour votre intérêt ! 🌟<br><br>
+        Ce formulaire de contact sera pleinement activé après l'acquisition du site web complet. Pour débloquer toutes les fonctionnalités — formulaire, notifications e-mail et bien plus — il vous suffit de finaliser votre commande.<br><br>
+        En attendant, n'hésitez pas à nous appeler directement au <strong>+33 6 08 91 52 50</strong>.
+      </p>
+      <a href="mailto:team@kamkod.com?subject=Website%20Salon%20L'Coiff%20%E2%80%94%20ChIJHVvU1NBFVQ0Rr4PQ20akyKo" class="modal-cta">
+        Activer mon site web complet
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ── HAMBURGER MENU ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── HOURS TABLE ──
+    const hoursData = {
+      lundi: ['08:00-18:00'],
+      mardi: ['08:00-18:00'],
+      mercredi: ['Fermé'],
+      jeudi: ['08:00-18:00'],
+      vendredi: ['08:00-18:00'],
+      samedi: ['08:00-12:00'],
+      dimanche: ['Fermé']
+    };
+
+    const dayOrder = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+    const dayNames = {
+      lundi: 'Lundi', mardi: 'Mardi', mercredi: 'Mercredi',
+      jeudi: 'Jeudi', vendredi: 'Vendredi', samedi: 'Samedi', dimanche: 'Dimanche'
+    };
+
+    const jsDay = new Date().getDay();
+    const jsDayMap = [6, 0, 1, 2, 3, 4, 5]; // Sunday=0 in JS
+    const todayIndex = jsDayMap[jsDay];
+
+    const tbody = document.getElementById('hours-tbody');
+    dayOrder.forEach((day, i) => {
+      const tr = document.createElement('tr');
+      const hours = hoursData[day][0];
+      const isClosed = hours === 'Fermé';
+      const isToday = i === todayIndex;
+
+      if (isToday) tr.classList.add('today-row');
+
+      tr.innerHTML = `
+        <td>${dayNames[day]}${isToday ? ' <span style="font-size:0.7rem;background:var(--primary);color:#fff;padding:2px 6px;border-radius:4px;vertical-align:middle;">Aujourd\'hui</span>' : ''}</td>
+        <td class="${isClosed ? 'closed' : ''}">${hours}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // ── SCROLL ANIMATIONS ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── SCROLL TO TOP ──
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── MODAL ──
+    const modal = document.getElementById('purchase-modal');
+    const modalClose = document.getElementById('modal-close');
+    const contactForm = document.getElementById('contact-form');
+
+    function openModal() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { modal.classList.remove('active'); document.body.style.overflow = ''; }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      openModal();
+    });
+
+    modalClose.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── NAVBAR SHADOW ON SCROLL ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 10
+        ? '0 2px 16px rgba(45,27,18,0.1)'
+        : 'none';
+    });
+  </script>
+</body>
+</html>
